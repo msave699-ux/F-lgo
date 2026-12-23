@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico Gratuito — O teu ordenado chega ao dia 30? | Guia Fôlego</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f6f4ef;
+      color: #111827;
+    }
+    .font-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+    .bg-folego {
+      background-color: #064e3b;
+    }
+    .text-folego {
+      color: #064e3b;
+    }
+    .border-gold {
+      border-color: #d4af37;
+    }
+    .text-gold {
+      color: #d4af37;
+    }
+    .bg-gold {
+      background-color: #d4af37;
+    }
+    .option-btn:hover {
+      border-color: #064e3b;
+      background-color: #ecfdf5;
+      transform: translateY(-1px);
+    }
+    .option-selected {
+      border-color: #064e3b !important;
+      background-color: #ecfdf5 !important;
+      box-shadow: 0 0 0 2px rgba(6, 78, 59, 0.2);
+    }
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .cta-pulse {
+      animation: pulse-soft 2.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Header Minimalista -->
+  <header class="bg-folego text-white border-b-2 border-gold sticky top-0 z-30 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gold text-[#064e3b] flex items-center justify-center font-extrabold text-lg">
+          F
+        </div>
+        <div>
+          <span class="font-editorial font-bold text-lg tracking-wide">Fôlego</span>
+          <span class="ml-2 text-[10px] font-bold uppercase tracking-widest text-gold border border-gold/50 px-2 py-0.5 rounded-full">Portugal</span>
+        </div>
+      </div>
+      <span class="text-[11px] font-medium text-emerald-100 hidden sm:inline">Diagnóstico Rápido • 60 segundos</span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ECRÃ INICIAL (Hero + Botão para começar) -->
+    <section id="introCard" class="bg-white rounded-3xl border border-stone-200 shadow-lg overflow-hidden">
+      <div class="bg-folego text-white px-6 py-8 sm:px-10 sm:py-10 text-center space-y-4">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-gold bg-white/10 px-3 py-1 rounded-full">
+          Teste Rápido para Trabalhadores em Portugal
+        </span>
+        <h1 class="font-editorial text-3xl sm:text-4xl font-extrabold leading-tight">
+          Porque é que o teu ordenado desaparece antes do dia 30?
+        </h1>
+        <p class="text-sm sm:text-base text-emerald-100 max-w-xl mx-auto leading-relaxed">
+          Responde a 5 perguntas diretas e descobre em 60 segundos qual é a tua maior fuga silenciosa — e como recuperar margem já no próximo mês sem fórmulas mágicas.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+        <img
+          src="capa-folego.png"
+          alt="Capa do Guia Prático Fôlego Portugal"
+          class="w-40 sm:w-44 rounded-xl shadow-md shrink-0 object-contain"
+        />
+        <div class="space-y-4 text-center sm:text-left">
+          <ul class="space-y-2 text-sm text-stone-700">
+            <li class="flex items-start gap-2 justify-center sm:justify-start">
+              <span class="text-emerald-700 font-bold">✓</span>
+              <span>Identifica em que semana o teu ordenado perde fôlego</span>
+            </li>
+            <li class="flex items-start gap-2 justify-center sm:justify-start">
+              <span class="text-emerald-700 font-bold">✓</span>
+              <span>Calcula uma estimativa real de margem recuperável</span>
+            </li>
+            <li class="flex items-start gap-2 justify-center sm:justify-start">
+              <span class="text-emerald-700 font-bold">✓</span>
+              <span>Recebe o plano certo adaptado à realidade portuguesa (EUR)</span>
+            </li>
+          </ul>
+          <button
+            onclick="startQuiz()"
+            class="w-full sm:w-auto px-8 py-4 rounded-xl bg-folego hover:bg-emerald-900 text-white font-extrabold text-sm sm:text-base shadow-md transition cta-pulse"
+          >
+            Começar o Diagnóstico Gratuito →
+          </button>
+          <p class="text-[11px] text-stone-400">100% anónimo • Não pede dados bancários nem cartão.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE PROGRESSO -->
+    <div id="progressContainer" class="hidden mb-6">
+      <div class="flex justify-between text-xs font-bold text-stone-600 mb-2">
+        <span id="stepCounter">Pergunta 1 de 5</span>
+        <span id="stepPercent" class="text-folego">20%</span>
+      </div>
+      <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-folego transition-all duration-300" style="width: 20%"></div>
+      </div>
+    </div>
+
+    <!-- CARTÃO DAS PERGUNTAS -->
+    <section id="quizCard" class="hidden bg-white rounded-3xl border border-stone-200 shadow-lg p-6 sm:p-8 space-y-6">
+      <div class="space-y-2">
+        <p id="questionTag" class="text-xs font-bold uppercase tracking-widest text-folego"></p>
+        <h2 id="questionTitle" class="font-editorial text-2xl sm:text-3xl font-bold text-stone-900 leading-snug"></h2>
+        <p id="questionSubtitle" class="text-sm text-stone-500"></p>
+      </div>
+
+      <div id="optionsList" class="space-y-3"></div>
+
+      <div class="pt-4 border-t border-stone-100 flex items-center justify-between gap-3">
+        <button
+          id="prevBtn"
+          onclick="prevStep()"
+          class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-600 hover:bg-stone-50 disabled:opacity-40 disabled:pointer-events-none"
+        >
+          ← Anterior
+        </button>
+        <button
+          id="nextBtn"
+          onclick="nextStep()"
+          disabled
+          class="px-6 py-3 rounded-xl bg-folego hover:bg-emerald-900 text-white text-sm font-bold shadow-sm transition disabled:opacity-40 disabled:pointer-events-none"
+        >
+          Continuar →
+        </button>
+      </div>
+    </section>
+
+    <!-- ECRÃ DE ANÁLISE (Retenção & Autoridade) -->
+    <section id="loadingCard" class="hidden bg-white rounded-3xl border border-stone-200 shadow-lg p-10 text-center space-y-5">
+      <div class="w-14 h-14 mx-auto rounded-full border-4 border-stone-200 border-t-[#064e3b] animate-spin"></div>
+      <div class="space-y-2">
+        <h2 class="font-editorial text-2xl font-bold text-stone-900">A analisar o teu perfil financeiro...</h2>
+        <p id="loadingText" class="text-sm text-stone-600">A cruzar o teu ponto de aperto com a realidade salarial em Portugal.</p>
+      </div>
+    </section>
+
+    <!-- RESULTADO + OFERTA DE ALTA CONVERSÃO -->
+    <section id="resultCard" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-stone-200 shadow-xl overflow-hidden">
+        <!-- Faixa Superior do Resultado -->
+        <div class="bg-folego text-white px-6 py-7 sm:px-10 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-gold bg-white/10 px-3 py-1 rounded-full">
+              Resultado do Teu Diagnóstico
+            </span>
+            <span id="riskBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-300 text-stone-900"></span>
+          </div>
+          <h2 id="profileTitle" class="font-editorial text-2xl sm:text-3xl font-extrabold leading-tight"></h2>
+          <p id="profileDesc" class="text-sm sm:text-base text-emerald-100 leading-relaxed"></p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Métricas Rápidas -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Maior Gargalo</p>
+              <p id="metricBottleneck" class="text-base font-extrabold text-stone-900 mt-1"></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">Margem Recuperável / Mês</p>
+              <p id="metricRecovery" class="text-xl font-extrabold text-folego mt-1"></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Prioridade N.º 1</p>
+              <p id="metricPriority" class="text-base font-extrabold text-stone-900 mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Plano de Ação Personalizado -->
+          <div class="p-5 rounded-2xl bg-[#faf8f5] border border-stone-200 space-y-2.5">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-folego">O que precisas de corrigir já no próximo ciclo:</p>
+            <ul id="actionBullets" class="space-y-2 text-sm text-stone-700 list-disc pl-5"></ul>
+          </div>
+
+          <!-- Apresentação da Oferta com a Capa Real -->
+          <div class="rounded-2xl border-2 border-gold bg-white p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+              <img
+                src="capa-folego.png"
+                alt="Guia Prático Fôlego Portugal"
+                class="w-40 sm:w-44 rounded-xl shadow-lg shrink-0 object-contain"
+              />
+              <div class="space-y-3 text-center sm:text-left">
+                <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest bg-emerald-100 text-folego px-2.5 py-1 rounded-full">
+                  Edição Editorial Completa • +25 Páginas
+                </span>
+                <h3 class="font-editorial text-2xl font-bold text-stone-900 leading-tight">
+                  Guia Prático Fôlego + Checklist de Fugas (Portugal)
+                </h3>
+                <p class="text-sm text-stone-600 leading-relaxed">
+                  Aplica o <strong>Sistema de 3 Ritmos (Mensal, Semanal e Diário)</strong> e aprende a separar o Cartão Refeição, renegociar telecomunicações/energia/bancos e chegar ao dia 30 com previsibilidade.
+                </p>
+
+                <div class="flex flex-wrap items-baseline justify-center sm:justify-start gap-2 pt-1">
+                  <span class="text-sm text-stone-400 line-through">14,90 €</span>
+                  <span class="text-3xl font-extrabold text-folego">3,90 €</span>
+                  <span class="text-xs font-semibold text-stone-500">pagamento único • acesso imediato</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nota do Bónus / Order Bump no Checkout -->
+            <div class="mt-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 text-center sm:text-left">
+              <strong>🎁 Dica no Checkout:</strong> Na página seguinte vais poder adicionar também o <strong>Acesso Vitalício à App Web Fôlego</strong> (sem mensalidades) por apenas <strong>+9,90 €</strong> para teres o controlo automático no telemóvel.
+            </div>
+
+            <!-- BOTÃO PRINCIPAL PARA O CHECKOUT -->
+            <div class="mt-5 space-y-2.5">
+              <a
+                href="https://checkout.escalepay.com/7966257"
+                class="block w-full text-center py-4 px-6 rounded-xl bg-folego hover:bg-emerald-900 text-white font-extrabold text-base shadow-md transition cta-pulse"
+              >
+                SIM, QUERO O GUIA FÔLEGO POR 3,90 € →
+              </a>
+              <p class="text-[11px] text-center text-stone-500">
+                🔒 Pagamento 100% seguro • Download imediato em PDF • Sem subscrições mensais.
+              </p>
+            </div>
+          </div>
+
+          <!-- Prova Lógica / Quebra de Objeções -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-xs text-stone-600 pt-2">
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <strong class="block text-stone-900 mb-0.5">Mais barato que 2 cafés</strong>
+              Paga-se logo na 1.ª semana ao travar gastos invisíveis.
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <strong class="block text-stone-900 mb-0.5">Feito para Portugal</strong>
+              SMN, duodécimos, Cartão Refeição, bancos e operadoras locais.
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <strong class="block text-stone-900 mb-0.5">Zero fórmulas mágicas</strong>
+              Método realista e aplicável em poucos minutos por dia.
+            </div>
+          </div>
+
+          <div class="text-center pt-2">
+            <button onclick="restartQuiz()" class="text-xs font-semibold text-stone-400 hover:text-stone-700 underline">
+              Refazer o diagnóstico
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-[11px] text-stone-400">
+    © 2026 Guia Prático Fôlego — Finanças Práticas para Portugal. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      {
+        tag: 'Pergunta 1 • Ponto de Aperto',
+        title: 'Em que altura do mês sentes que o teu ordenado começa a "acabar"?',
+        subtitle: 'Escolhe a opção mais próxima da tua realidade atual.',
+        options: [
+          { label: 'Logo nos primeiros 10 dias', desc: 'Depois de pagar renda/prestação e contas fixas, sobra muito pouco.', points: { fixed: 3, rhythm: 1, card: 1 }, rec: 65 },
+          { label: 'Entre o dia 12 e o dia 20', desc: 'Parece haver folga no arranque, mas o dinheiro escorrega rápido.', points: { fixed: 1, rhythm: 3, card: 1 }, rec: 55 },
+          { label: 'Nos últimos 7 a 10 dias', desc: 'Agüento quase o mês todo, mas chego ao dia 30 no limite.', points: { fixed: 1, rhythm: 2, card: 2 }, rec: 45 },
+          { label: 'Quase o mês inteiro no aperto', desc: 'Preciso de esticar o cartão de crédito ou pedir ajuda.', points: { fixed: 2, rhythm: 2, card: 3 }, rec: 85 }
+        ]
+      },
+      {
+        tag: 'Pergunta 2 • Peso da Casa',
+        title: 'Que parte do teu ordenado vai para renda/prestação, luz, água e telecomunicações?',
+        subtitle: 'Os custos fixos que saem praticamente sozinhos todos os meses.',
+        options: [
+          { label: 'Menos de 35%', desc: 'Tenho alguma margem para gerir o resto do mês.', points: { fixed: 0, rhythm: 2, card: 0 }, rec: 35 },
+          { label: 'Entre 35% e 50%', desc: 'Consigo equilibrar, mas qualquer despesa extra desequilibra.', points: { fixed: 2, rhythm: 2, card: 1 }, rec: 55 },
+          { label: 'Entre 50% e 65%', desc: 'A maioria do ordenado já tem dono antes de o mês começar.', points: { fixed: 3, rhythm: 1, card: 2 }, rec: 75 },
+          { label: 'Mais de 65%', desc: 'Pressão máxima; cada euro fora do sítio pesa logo.', points: { fixed: 4, rhythm: 1, card: 3 }, rec: 95 }
+        ]
+      },
+      {
+        tag: 'Pergunta 3 • Fugas Silenciosas',
+        title: 'Onde sentes que o dinheiro foge sem dares bem por isso?',
+        subtitle: 'Mesmo quem evita luxos acaba por perder margem aqui.',
+        options: [
+          { label: 'Idas rápidas ao supermercado sem lista', desc: 'Compro o básico e acabo sempre por trazer coisas a mais.', points: { fixed: 0, rhythm: 3, card: 0 }, rec: 60 },
+          { label: 'Cafés, refeições fora ou pequenas compras do dia a dia', desc: 'Pequenos valores que somados fazem mossa no fim do mês.', points: { fixed: 0, rhythm: 3, card: 1 }, rec: 65 },
+          { label: 'Comissões bancárias, energia, internet e subscrições', desc: 'Contratos antigos que provavelmente estou a pagar a mais.', points: { fixed: 3, rhythm: 1, card: 0 }, rec: 50 },
+          { label: 'Imprevistos (farmácia, carro, casa)', desc: 'Quando algo avaria, estraga o plano do mês inteiro.', points: { fixed: 1, rhythm: 2, card: 2 }, rec: 55 }
+        ]
+      },
+      {
+        tag: 'Pergunta 4 • Cartão Refeição & Saldo',
+        title: 'Como costumas gerir o dinheiro que sobra depois das contas fixas?',
+        subtitle: 'A maioria dos trabalhadores falha na execução semanal, não na teoria.',
+        options: [
+          { label: 'Olho para o saldo total da conta e vou gerindo de cabeça', desc: 'Não divido por semanas nem tenho um teto diário claro.', points: { fixed: 1, rhythm: 3, card: 1 }, rec: 60 },
+          { label: 'Misturo o Cartão Refeição com o resto dos gastos', desc: 'Acabo por perder a noção do que dá só para comida.', points: { fixed: 1, rhythm: 2, card: 1 }, rec: 50 },
+          { label: 'Uso cartão de crédito / pagamentos fracionados quando aperta', desc: 'Resolvo hoje mas levo a conta para o mês seguinte.', points: { fixed: 2, rhythm: 2, card: 3 }, rec: 80 },
+          { label: 'Já tentei folhas de cálculo mas acabei por desistir', desc: 'Preciso de algo simples que leve poucos minutos.', points: { fixed: 1, rhythm: 3, card: 1 }, rec: 55 }
+        ]
+      },
+      {
+        tag: 'Pergunta 5 • O Teu Objetivo',
+        title: 'O que mudaria mais a tua tranquilidade já nos próximos 30 dias?',
+        subtitle: 'Vamos adaptar o foco do teu resultado.',
+        options: [
+          { label: 'Chegar ao dia 30 com saldo positivo sem contar moedas', desc: 'Quero paz de espírito na reta final do mês.', points: { fixed: 1, rhythm: 3, card: 1 }, rec: 60 },
+          { label: 'Saber exatamente quanto posso gastar esta semana', desc: 'Sem culpa nem medo de faltar dinheiro depois.', points: { fixed: 1, rhythm: 3, card: 1 }, rec: 55 },
+          { label: 'Cortar custos fixos e limpar fugas nos contratos', desc: 'Libertar margem real sem trabalhar mais horas.', points: { fixed: 3, rhythm: 1, card: 1 }, rec: 70 },
+          { label: 'Parar de depender de crédito ou ajuda no fim do mês', desc: 'Ganhar controlo e estabilidade de uma vez por todas.', points: { fixed: 2, rhythm: 2, card: 3 }, rec: 80 }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+
+    function startQuiz() {
+      document.getElementById('introCard').classList.add('hidden');
+      document.getElementById('progressContainer').classList.remove('hidden');
+      document.getElementById('quizCard').classList.remove('hidden');
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStep() {
+      const q = QUESTIONS[currentStep];
+      const pct = Math.round(((currentStep + 1) / QUESTIONS.length) * 100);
+
+      document.getElementById('stepCounter').textContent = `Pergunta ${currentStep + 1} de ${QUESTIONS.length}`;
+      document.getElementById('stepPercent').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      document.getElementById('questionTag').textContent = q.tag;
+      document.getElementById('questionTitle').textContent = q.title;
+      document.getElementById('questionSubtitle').textContent = q.subtitle;
+
+      const list = document.getElementById('optionsList');
+      list.innerHTML = q.options.map((opt, idx) => {
+        const selected = answers[currentStep] === idx;
+        return `
+          <button type="button" onclick="selectOption(${idx})"
+            class="option-btn w-full text-left p-4 rounded-2xl border-2 border-stone-200 transition flex items-start justify-between gap-3 ${selected ? 'option-selected' : 'bg-white'}">
+            <div>
+              <p class="text-sm sm:text-base font-bold text-stone-900">${opt.label}</p>
+              <p class="text-xs text-stone-500 mt-0.5">${opt.desc}</p>
+            </div>
+            <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${selected ? 'border-[#064e3b] bg-[#064e3b] text-white text-[10px] font-bold' : 'border-stone-300'}">
+              ${selected ? '✓' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('prevBtn').disabled = currentStep === 0;
+      document.getElementById('nextBtn').disabled = answers[currentStep] === null;
+      document.getElementById('nextBtn').textContent = currentStep === QUESTIONS.length - 1 ? 'Ver o Meu Diagnóstico →' : 'Continuar →';
+    }
+
+    function selectOption(idx) {
+      answers[currentStep] = idx;
+      renderStep();
+    }
+
+    function nextStep() {
+      if (answers[currentStep] === null) return;
+      if (currentStep < QUESTIONS.length - 1) {
+        currentStep++;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showLoadingAndResult();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+      }
+    }
+
+    function showLoadingAndResult() {
+      document.getElementById('progressContainer').classList.add('hidden');
+      document.getElementById('quizCard').classList.add('hidden');
+      document.getElementById('loadingCard').classList.remove('hidden');
+
+      setTimeout(() => {
+        document.getElementById('loadingText').textContent = 'A calcular a tua margem recuperável mensal...';
+      }, 900);
+
+      setTimeout(() => {
+        document.getElementById('loadingCard').classList.add('hidden');
+        renderResult();
+      }, 1900);
+    }
+
+    function renderResult() {
+      let fixed = 0, rhythm = 0, card = 0, recTotal = 0;
+
+      answers.forEach((optIdx, qIdx) => {
+        const chosen = QUESTIONS[qIdx].options[optIdx];
+        fixed += chosen.points.fixed;
+        rhythm += chosen.points.rhythm;
+        card += chosen.points.card;
+        recTotal += chosen.rec;
+      });
+
+      const avgRec = Math.round((recTotal / QUESTIONS.length) / 5) * 5;
+      const pressure = fixed + rhythm + card;
+
+      let profile;
+      if (fixed >= rhythm && fixed >= card) {
+        profile = {
+          title: 'Perfil: Pressão de Custos Fixos & Contratos',
+          desc: 'O teu problema não é falta de disciplina — é o peso das contas fixas (habitação, energia, telecomunicações ou banco) a comer grande parte do ordenado logo no início do mês.',
+          bottleneck: 'Contas Fixas',
+          priority: 'Limpeza de Fugas',
+          bullets: [
+            'Isolar logo no dia do pagamento o que já está comprometido vs. saldo livre real.',
+            'Usar guiões práticos para rever telecomunicações, tarifa de energia e comissões bancárias.',
+            'Separar o Cartão Refeição da conta principal para ganhar visibilidade imediata.'
+          ]
+        };
+      } else if (card >= rhythm) {
+        profile = {
+          title: 'Perfil: Efeito Bola de Neve & Reta Final Apertada',
+          desc: 'Quando surgem imprevistos ou os últimos dias do mês apertam, recorrer a crédito ou pagamentos fracionados acaba por roubar margem ao ordenado seguinte.',
+          bottleneck: 'Falta de Fôlego',
+          priority: 'Travar o Crédito',
+          bullets: [
+            'Saber exatamente quantos dias dura o teu saldo atual antes de fazer qualquer compra.',
+            'Criar um pequeno teto semanal para evitar chegar ao dia 22 sem margem.',
+            'Cortar pequenas fugas recorrentes para começar a construir uma almofada inicial.'
+          ]
+        };
+      } else {
+        profile = {
+          title: 'Perfil: Efeito Quinzena (Ritmo de Gasto)',
+          desc: 'O teu ordenado parece confortável quando cai na conta, mas os gastos variáveis nas primeiras duas semanas acabam por deixar o fim do mês sem oxigénio.',
+          bottleneck: 'Ritmo Semanal',
+          priority: 'Sistema de 3 Ritmos',
+          bullets: [
+            'Substituir a gestão "de cabeça" por um teto semanal claro (4 blocos por mês).',
+            'Planeamento simples de supermercado para travar as pequenas idas fora de lista.',
+            'Revisão de 10 minutos ao domingo para garantir que o saldo chega ao dia 30.'
+          ]
+        };
+      }
+
+      document.getElementById('riskBadge').textContent =
+        pressure >= 16 ? 'Risco de Fim de Mês: Alto' : (pressure >= 11 ? 'Risco: Moderado a Alto' : 'Risco: Controlável');
+
+      document.getElementById('profileTitle').textContent = profile.title;
+      document.getElementById('profileDesc').textContent = profile.desc;
+      document.getElementById('metricBottleneck').textContent = profile.bottleneck;
+      document.getElementById('metricRecovery').textContent = `${avgRec} € – ${avgRec + 25} €`;
+      document.getElementById('metricPriority').textContent = profile.priority;
+      document.getElementById('actionBullets').innerHTML = profile.bullets.map(b => `<li>${b}</li>`).join('');
+
+      document.getElementById('resultCard').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartQuiz() {
+      currentStep = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('introCard').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
